@@ -29,6 +29,11 @@ This is an SQLite-oriented initial design for the single-user MVP.
   per-serving basis as `basis_quantity = 1`, `basis_unit = serving`. When known,
   `serving_equivalent_quantity` and `serving_equivalent_unit` record the serving's
   weight or volume for conversion to g or ml.
+- Custom foods have one entered nutrition basis: per serving or per 100 g, not
+  both. A per-serving custom food requires a serving name and gram weight; a
+  per-100-g custom food may optionally include them. Derive alternate-basis
+  values when serving weight is known instead of storing duplicate
+  user-entered nutrition values.
 - Use the basis matching the logged amount unit when available. If a nutrient is
   absent from that basis, use another basis only when a known conversion applies.
   The required four nutrients must be calculable for the selected amount unit.
@@ -99,6 +104,7 @@ erDiagram
         text basis_kind "mass, volume, serving"
         integer basis_quantity "scaled by 1,000,000"
         text basis_unit "g, ml, serving"
+        text serving_name "nullable; e.g. slice or bar"
         integer serving_equivalent_quantity "nullable; scaled by 1,000,000"
         text serving_equivalent_unit "nullable; g or ml"
     }

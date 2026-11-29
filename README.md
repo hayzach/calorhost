@@ -1,4 +1,4 @@
-# calorhost
+# CalorHost
 
 A self-hosted calorie/macro tracker web app
 

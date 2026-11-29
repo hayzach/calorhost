@@ -22,9 +22,23 @@
   update the local food with the latest OFF data. Keep the food if its meal entry
   is later deleted.
 - Keep saved foods available when OFF is unavailable.
-- Allow users to create and edit custom foods independently of meal logging.
-  Every nutrition basis for a custom food must have energy, protein, fat, and
-  carbohydrates.
+- Provide a Foods library with separate sections for locally saved OFF foods,
+  custom foods, and recipes. Food rows show the food name, source, available
+  nutrition basis, and energy; do not use meal-log timestamps as library metadata.
+- Let users remove locally saved OFF foods from the library, but not edit their
+  source nutrition data. Searching for and logging the product again can create
+  or refresh its local record.
+- Let users create, edit, and delete custom foods for reuse from the Foods
+  library. Creating a custom food there saves it without adding it to a meal.
+  When creating one from meal logging, save it for reuse and add it to the
+  selected meal with one `Add to <meal>` action; do not offer a separate
+  save-only action in that flow.
+- Require one entered nutrition basis per custom food: per serving or per 100 g,
+  not both. For per-serving entry, require a serving name and weight in grams;
+  for per-100-g entry, allow an optional serving name and weight in grams. Derive
+  the alternate basis when serving weight is available rather than asking users
+  to enter duplicate nutrition values. Without serving-weight metadata, allow
+  weight-based logging only.
 - Distinguish missing nutrition data from a measured value of zero. Missing
   values for other nutrients contribute zero to calculations and display as not
   provided in food details.
@@ -69,8 +83,8 @@
 
 ### Recipes
 
-- Let users create, edit, and delete recipes from other foods. Require at least
-  one ingredient before saving a recipe.
+- Let users create, edit, and delete recipes from the Recipes section of the
+  Foods library. Require at least one ingredient before saving a recipe.
 - Use grams, millilitres, or a serving as ingredient units only when the food
   has a defined conversion.
 - Store a recipe's positive serving count, including fractional counts, and
@@ -83,9 +97,11 @@
 - Snapshot calculated nutrition when a recipe is logged so later changes do not
   alter past logs.
 - A recipe can contain another recipe. Prevent direct and indirect recipe cycles.
-- Prevent deleting a food or recipe while a recipe uses it. Do not archive foods;
-  when an unreferenced food is deleted, clear its meal-entry reference and keep
-  the meal's name and nutrient snapshots.
+- When a user requests deletion of a food or recipe, validate whether any recipe
+  uses it. If so, block deletion and explain which recipe(s) depend on it.
+- Do not archive foods. Deleting a library food or recipe must not change
+  existing meal entries: clear their library reference and retain the logged
+  name and nutrient snapshots.
 
 ## Post-MVP
 
