@@ -1,28 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CalorHost</title>
-    <script src="https://unpkg.com/htmx.org"></script>
-</head>
-<body>
-    <h1>CalorHost</h1>
-    <p><a href="/foods/custom">Manage custom foods</a></p>
-    
-    <form hx-post="/off-api-text-search" hx-target="#response">
-        <label>
-            Search for a food
-            <input 
-                type="text" 
-                name="food_name" 
-                placeholder="Enter a food" 
-                required
-            />
-        </label>
-        <button type="submit">Search</button>
-    </form>
-    
-    <div id="response"></div>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}CalorHost{% endblock %}
+
+{% block content %}
+<h1>CalorHost</h1>
+<p><a href="/foods/custom">Manage custom foods</a></p>
+
+<form hx-post="/off-api-text-search" hx-target="#response">
+    <label>
+        Search for a food
+        <input
+            type="text"
+            name="food_name"
+            placeholder="Enter a food"
+            required
+        />
+    </label>
+    <button type="submit">Search</button>
+</form>
+
+<div id="response"></div>
+{% endblock %}

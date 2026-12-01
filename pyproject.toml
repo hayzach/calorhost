@@ -35,6 +35,7 @@ build-backend = "hatchling.build"
 packages = ["src/calorhost"]
 include = [
     "src/calorhost/templates/**/*.html",
+    "src/calorhost/static/**/*",
     "src/calorhost/migrations/**/*.mako"
 ]
 

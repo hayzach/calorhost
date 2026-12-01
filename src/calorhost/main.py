@@ -1,12 +1,17 @@
+from pathlib import Path
+
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 
 from .food.custom_food_routes import router as custom_food_router
 from .food.service import FoodService
 from .templates import templates
 
 app = FastAPI()
+
+app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
 
 app.include_router(custom_food_router)
 

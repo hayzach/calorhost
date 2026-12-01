@@ -21,6 +21,7 @@ flowchart LR
 ## Post-MVP
 
 1. Choose a deployment target (e.g., Docker or a VPS).
-2. Add responsive styling and a UI framework such as Tailwind.
+2. Add responsive styling with Tailwind CSS. The CLI build and initial theme are
+   set up; apply the design system as the responsive screens are implemented.
    - Consider Alpine.js if client-side interactivity is needed.
 3. Add authentication and support for multiple users.
