@@ -17,3 +17,13 @@ def test_generated_stylesheet_is_served(client: TestClient) -> None:
 
     assert response.status_code == 200
     assert "--color-brand" in response.text
+
+
+def test_home_navigation_marks_current_page(client: TestClient) -> None:
+    """The navbar marks the current page."""
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert 'aria-label="Primary navigation"' in response.text
+    assert 'href="/"' in response.text
+    assert 'aria-current="page"' in response.text

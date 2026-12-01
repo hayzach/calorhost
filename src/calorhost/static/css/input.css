@@ -20,6 +20,9 @@
   --color-danger-soft: #f8efed;
   --color-warning-soft: #f7f1dd;
   --color-success-soft: #eef5ee;
+  --color-nav-foreground: #d8e5de;
+  --color-nav-divider: #386450;
+  --color-nav-hover: #386450;
 
   --font-sans: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
 
