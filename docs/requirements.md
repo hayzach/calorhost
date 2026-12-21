@@ -73,6 +73,10 @@
 ### User profile
 
 - Let users record weight with a date and time.
+- Let users set a starting weight and date, and a goal weight.
+- Let users set a daily target for kcal, protein, fats, carbohydrates and fiber.
+  - Update dashboard to show the amount of kcal, protein, fats, carbohydrates
+    and fiber per day in relation to their target
 - Store weight in kilograms. Let users enter and view pounds using a saved
   preference that applies only to weight entries. Allow a per-entry unit override.
 - Preserve earlier measurements when a new weight is recorded.
