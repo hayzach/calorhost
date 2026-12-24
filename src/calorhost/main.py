@@ -7,6 +7,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .food.custom_food_routes import router as custom_food_router
 from .food.service import FoodService
+from .profile.routes import router as profile_router
 from .templates import templates
 
 app = FastAPI()
@@ -14,6 +15,7 @@ app = FastAPI()
 app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
 
 app.include_router(custom_food_router)
+app.include_router(profile_router)
 
 
 @app.get("/", response_class=HTMLResponse)

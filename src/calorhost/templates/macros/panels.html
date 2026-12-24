@@ -1,0 +1,9 @@
+{% macro panel(title, description, heading_id, divided_header=false) %}
+    <section aria-labelledby="{{ heading_id }}" class="rounded-2xl border border-border bg-surface px-6 pb-7.5 pt-5">
+        <header {% if divided_header %}class="border-b border-border pb-2.5"{% endif %}>
+            <h2 id="{{ heading_id }}" class="text-lg/6.5 font-bold text-ink">{{ title }}</h2>
+            <p class="mt-0.5 text-small/5 text-ink-subtle">{{ description }}</p>
+        </header>
+        {{ caller() }}
+    </section>
+{% endmacro %}
