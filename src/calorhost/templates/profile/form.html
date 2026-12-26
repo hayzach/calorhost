@@ -1,0 +1,47 @@
+{% from "macros/panels.html" import panel %}
+{% from "macros/segmented_radio.html" import segmented_radio %}
+{% from "macros/select_field.html" import select_field %}
+
+<form id="profile-form" hx-patch="/profile" hx-target="#profile-form" hx-swap="outerHTML">
+    {% call panel("Tracking preferences", "Choose the units and time zone used for your entries.", "tracking-preferences-title", divided_header=true) %}
+        <div class="mt-3 grid gap-6 sm:grid-cols-2 sm:gap-9">
+            <div>
+                {{ segmented_radio(
+                    "weight_display_unit",
+                    "WEIGHT UNITS",
+                    weight_units,
+                    profile_settings.weight_display_unit,
+                    help_text="Applies to weight entries. You can override a unit per entry.",
+                    help_id="weight-unit-help"
+                ) }}
+                {% if field_errors.get("weight_display_unit") %}<p role="alert">{{ field_errors["weight_display_unit"] }}</p>{% endif %}
+            </div>
+
+            <div>
+                {{ select_field(
+                    "timezone",
+                    "timezone",
+                    "TIME ZONE",
+                    timezones,
+                    profile_settings.timezone,
+                    help_text="Used for weigh-in times and your dashboard date."
+                ) }}
+                {% if field_errors.get("timezone") %}<p role="alert">{{ field_errors["timezone"] }}</p>{% endif %}
+            </div>
+        </div>
+
+    {% endcall %}
+
+    <div class="mt-6 flex items-center justify-end gap-3">
+        <button type="reset" class="inline-flex h-12 items-center justify-center rounded-xl border border-border px-5 text-sm font-semibold text-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Reset</button>
+        <button type="submit" class="inline-flex h-12 items-center justify-center rounded-xl bg-brand px-5 text-sm font-semibold text-white hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Save Changes</button>
+        <span id="profile-save-status" class="flex size-6 items-center justify-center" role="status" aria-live="polite">
+            {% if success_message %}
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="size-5 text-brand" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 12 4 4L19 6" />
+                </svg>
+                <span class="sr-only">{{ success_message }}</span>
+            {% endif %}
+        </span>
+    </div>
+</form>

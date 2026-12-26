@@ -6,20 +6,55 @@ from fastapi.testclient import TestClient
 
 
 def test_profile_page_displays_tracking_preferences(client: TestClient) -> None:
-    """The profile page displays the designed tracking preference controls."""
+    """The profile page displays tracking preferences with their default values."""
     response = client.get("/profile")
 
     assert response.status_code == 200
-    assert "Your profile" in response.text
     assert "Tracking preferences" in response.text
-    assert "Applies to weight entries. You can override a unit per entry." in response.text
-    assert 'id="weight-unit-help"' in response.text
-    assert 'type="radio" name="weight_unit" value="kg" checked' in response.text
+    assert 'type="radio" name="weight_display_unit" value="kg" checked' in response.text
+    assert 'type="radio" name="weight_display_unit" value="lbs"' in response.text
     assert 'aria-describedby="weight-unit-help"' in response.text
-    assert 'type="radio" name="weight_unit" value="lbs"' in response.text
+    assert 'id="weight-unit-help"' in response.text
     assert 'id="timezone"' in response.text
     assert 'aria-describedby="timezone-help"' in response.text
-    assert 'value="Australia/Melbourne" selected' in response.text
+    assert 'value="UTC" selected' in response.text
+
+
+def test_tracking_preferences_are_saved_and_rendered(client: TestClient) -> None:
+    """Save tracking preferences and show them on the next page load."""
+    response = client.patch(
+        "/profile",
+        data={"weight_display_unit": "lbs", "timezone": "Asia/Tokyo"},
+    )
+
+    assert response.status_code == 200
+    assert "Profile settings saved." in response.text
+    assert 'name="weight_display_unit" value="lbs" checked' in response.text
+    assert 'value="Asia/Tokyo" selected' in response.text
+
+    response = client.get("/profile")
+
+    assert response.status_code == 200
+    assert 'name="weight_display_unit" value="lbs" checked' in response.text
+    assert 'value="Asia/Tokyo" selected' in response.text
+
+
+def test_invalid_tracking_preferences_are_not_saved(client: TestClient) -> None:
+    """Reject unsupported tracking preference values without changing saved data."""
+    response = client.patch(
+        "/profile",
+        data={"weight_display_unit": "stones", "timezone": "Mars/Olympus"},
+    )
+
+    assert response.status_code == 422
+    assert "Choose kg or lb." in response.text
+    assert "Choose a supported time zone." in response.text
+
+    response = client.get("/profile")
+
+    assert response.status_code == 200
+    assert 'name="weight_display_unit" value="kg" checked' in response.text
+    assert 'value="UTC" selected' in response.text
 
 
 def test_profile_nav_link_is_enabled_and_active_on_profile(client: TestClient) -> None:

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - CalorHost{% endblock %}
+
+{% block content %}
+<main class="min-h-screen bg-canvas">
+    <div class="mx-auto w-full max-w-5xl px-4 pb-7.5 pt-7 sm:px-6 lg:pb-12 lg:pt-7.5">
+        <header class="mb-6">
+            <h1 class="text-page-title font-bold text-ink">Your profile</h1>
+            <p class="text-body/6 text-ink-subtle">Personalise how CalorHost tracks your weight and daily goals.</p>
+        </header>
+
+        {% include "profile/form.html" %}
+    </div>
+</main>
+{% endblock %}

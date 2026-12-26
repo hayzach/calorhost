@@ -14,7 +14,7 @@
         {% endif %}
             {% for value, label in options %}
                 <label class="flex flex-1 cursor-pointer">
-                    <input class="peer sr-only" type="radio" name="{{ name }}" value="{{ value }}" {% if value == selected_value %}checked{% endif %} {% if help_text is not none %}aria-describedby="{{ help_id }}"{% endif %}>
+                    <input class="peer sr-only" type="radio" name="{{ name }}" value="{{ value }}" {% if value == selected_value %}checked{% endif %} required {% if help_text is not none %}aria-describedby="{{ help_id }}"{% endif %}>
                     <span class="flex w-full items-center justify-center rounded-lg text-sm font-semibold text-ink-subtle peer-checked:bg-brand peer-checked:font-bold peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">{{ label }}</span>
                 </label>
             {% endfor %}

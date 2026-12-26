@@ -73,7 +73,6 @@
 ### User profile
 
 - Let users record weight with a date and time.
-- Let users set a starting weight and date, and a goal weight.
 - Let users set a daily target for kcal, protein, fats, carbohydrates and fiber.
   - Update dashboard to show the amount of kcal, protein, fats, carbohydrates
     and fiber per day in relation to their target
@@ -110,10 +109,7 @@
 ## Post-MVP
 
 - Show weight history or trends over time.
-- Let users set a starting weight and date, and a goal weight.
-- Let users set a daily target for kcal, protein, fats, carbohydrates and fiber.
-  - Update dashboard to show the amount of kcal, protein, fats, carbohydrates
-    and fiber per day in relation to their target
+- Let users set a target weight/date
 - Prioritize matching foods saved locally over upstream search results.
 - Support named household portions (e.g., a slice or cup) with food-specific
   conversions to grams or millilitres in a `FOOD_PORTIONS` table. Do not assume
