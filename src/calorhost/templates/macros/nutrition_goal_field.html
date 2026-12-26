@@ -1,0 +1,9 @@
+{% macro nutrition_goal_field(id, label, value, unit, placeholder) %}
+    <div class="min-w-0">
+        <label for="{{ id }}" class="mb-1.5 block text-caption font-medium text-ink-subtle">{{ label }}</label>
+        <div class="flex h-11 items-center rounded-xl border border-border bg-surface px-3.5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
+            <input id="{{ id }}" type="text" inputmode="decimal" {% if value is not none %}value="{{ value }}"{% endif %} placeholder="{{ placeholder }}" aria-describedby="{{ id }}-unit" class="min-w-0 flex-1 bg-transparent text-body text-ink outline-none">
+            <span id="{{ id }}-unit" class="ml-3 text-small text-ink-subtle">{{ unit }}</span>
+        </div>
+    </div>
+{% endmacro %}

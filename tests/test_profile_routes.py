@@ -20,6 +20,38 @@ def test_profile_page_displays_tracking_preferences(client: TestClient) -> None:
     assert 'value="UTC" selected' in response.text
 
 
+def test_profile_page_displays_daily_nutrition_goals(client: TestClient) -> None:
+    """The profile page displays illustrative nutrition targets and units."""
+    response = client.get("/profile")
+
+    assert response.status_code == 200
+    assert "Daily nutrition goals" in response.text
+    energy_field = re.search(r'<input id="energy-goal"[^>]*>', response.text)
+    assert energy_field is not None
+    assert 'placeholder="2,200"' in energy_field.group()
+    assert " value=" not in energy_field.group()
+    assert "kcal" in response.text
+    assert "Protein" in response.text
+    assert "Carbohydrates" in response.text
+    assert "Fiber" in response.text
+    assert "Sodium" in response.text
+    assert "Vitamin D" in response.text
+    assert 'name="energy-goal"' not in response.text
+
+
+def test_micronutrients_disclosure_defaults_to_closed(client: TestClient) -> None:
+    """Micronutrient targets are hidden until the native disclosure is opened."""
+    response = client.get("/profile")
+
+    assert response.status_code == 200
+    details_tag = re.search(r'<details id="micronutrients-disclosure"[^>]*>', response.text)
+
+    assert details_tag is not None
+    assert re.search(r"\bopen(?:\s|=|$)", details_tag.group()) is None
+    assert 'aria-controls="micronutrients-disclosure-content"' in response.text
+    assert "<summary" in response.text
+
+
 def test_tracking_preferences_are_saved_and_rendered(client: TestClient) -> None:
     """Save tracking preferences and show them on the next page load."""
     response = client.patch(

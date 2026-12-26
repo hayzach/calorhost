@@ -1,0 +1,41 @@
+{% from "macros/disclosure.html" import disclosure %}
+{% from "macros/inset_panel.html" import inset_panel %}
+{% from "macros/nutrition_goal_field.html" import nutrition_goal_field %}
+{% from "macros/panel.html" import panel %}
+
+{% call panel(
+    "Daily nutrition goals",
+    "Illustrative, editable targets. Set goals only for the nutrients you want to track.",
+    "daily-nutrition-goals-title"
+) %}
+    <div class="mt-4">
+        {% call inset_panel() %}
+            <div class="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+                <div class="sm:col-span-2">
+                    {{ nutrition_goal_field("energy-goal", "Energy", none, "kcal", "2,200") }}
+                </div>
+                {{ nutrition_goal_field("protein-goal", "Protein", none, "g", "140") }}
+                {{ nutrition_goal_field("carbohydrates-goal", "Carbohydrates", none, "g", "220") }}
+                {{ nutrition_goal_field("fat-goal", "Fat", none, "g", "70") }}
+                {{ nutrition_goal_field("fiber-goal", "Fiber", none, "g", "30") }}
+            </div>
+
+            <div class="mt-5">
+                {% call disclosure("Micronutrients", "micronutrients-disclosure") %}
+                    <div class="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+                        {{ nutrition_goal_field("sugars-goal", "Sugars", none, "g", "50") }}
+                        {{ nutrition_goal_field("saturated-fat-goal", "Saturated fat", none, "g", "20") }}
+                        {{ nutrition_goal_field("trans-fat-goal", "Trans fat", none, "g", "0") }}
+                        {{ nutrition_goal_field("sodium-goal", "Sodium", none, "mg", "2,300") }}
+                        {{ nutrition_goal_field("potassium-goal", "Potassium", none, "mg", "3,500") }}
+                        {{ nutrition_goal_field("calcium-goal", "Calcium", none, "mg", "1,000") }}
+                        {{ nutrition_goal_field("iron-goal", "Iron", none, "mg", "18") }}
+                        {{ nutrition_goal_field("vitamin-a-goal", "Vitamin A", none, "µg", "900") }}
+                        {{ nutrition_goal_field("vitamin-c-goal", "Vitamin C", none, "mg", "90") }}
+                        {{ nutrition_goal_field("vitamin-d-goal", "Vitamin D", none, "µg", "20") }}
+                    </div>
+                {% endcall %}
+            </div>
+        {% endcall %}
+    </div>
+{% endcall %}

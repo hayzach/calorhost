@@ -1,0 +1,14 @@
+{% macro disclosure(title, disclosure_id, expanded=false) %}
+    <details id="{{ disclosure_id }}" class="group" {% if expanded %}open{% endif %}>
+        <summary aria-controls="{{ disclosure_id }}-content" class="flex cursor-pointer list-none items-center gap-3 text-sm font-semibold text-ink">
+            <span>{{ title }}</span>
+            <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="size-4 shrink-0 text-ink-subtle transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+            </svg>
+        </summary>
+        <div id="{{ disclosure_id }}-content" class="mt-4">
+            {{ caller() }}
+        </div>
+    </details>
+{% endmacro %}
